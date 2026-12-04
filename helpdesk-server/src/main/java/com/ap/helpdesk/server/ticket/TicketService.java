@@ -29,6 +29,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /** Applies ticket permissions and saves changes through the repositories. */
 @Service
@@ -39,6 +40,7 @@ public class TicketService {
     private final AccountService accounts;
     private final ApplicationEventPublisher events;
 
+    @Autowired
     public TicketService(TicketRepository tickets, TicketCommentRepository comments,
             TechnicianRepository technicians, AccountService accounts, ApplicationEventPublisher events) {
         this.tickets = tickets;

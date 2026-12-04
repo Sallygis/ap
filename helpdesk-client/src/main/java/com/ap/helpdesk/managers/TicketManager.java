@@ -133,15 +133,28 @@ public final class TicketManager {
                 if (dashboard != current) {
                     return;
                 }
-                // Some socket events only refresh the list and leave the latest banner in place.
-                if (!message.equals("REFRESH")) {
-                    notificationMessage.setText(message);
-                }
+
                 backgroundRefresh.playFromStart();
+
+                if ("REFRESH".equals(message)) {
+                    return;
+                }
+
+                String urgentPrefix = "URGENT\t";
+                boolean urgent = message.startsWith(urgentPrefix);
+                String text = urgent ? message.substring(urgentPrefix.length()) : message;
+
+                notificationMessage.setText(text);
+
+                if (urgent && user.getRole() == User.Role.ADMINISTRATOR) {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.initOwner(scene.getWindow());
+                    alert.setTitle("Urgent ticket");
+                    alert.setHeaderText("A new urgent ticket needs attention");
+                    alert.setContentText(text);
+                    alert.show();
+                }
             }));
-            if (user.getRole() == User.Role.TECHNICIAN) {
-                technicianRefresh.play();
-            }
         }
     }
 

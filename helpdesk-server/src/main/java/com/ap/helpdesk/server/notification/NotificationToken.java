@@ -10,7 +10,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 /** Signs messages exchanged between Spring Boot and the notification server. */
 final class NotificationToken {
-	static final String SHARED_SECRET = "Notification_Key";
+
 	private static final Base64.Encoder ENCODER = Base64.getUrlEncoder().withoutPadding();
     private static final Base64.Decoder DECODER = Base64.getUrlDecoder();
     private final SecretKeySpec key;

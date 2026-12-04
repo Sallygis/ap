@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS tickets (
         'CLOSED',
         'REOPENED'
     ) NOT NULL,
-    created_at TIMESTAMP(6) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     resolution_notes TEXT,
     resolved_at TIMESTAMP(6) NULL DEFAULT NULL,
 

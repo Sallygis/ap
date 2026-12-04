@@ -10,5 +10,4 @@ public class HelpdeskServerApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(HelpdeskServerApplication.class, args);
 	}
-
 }
